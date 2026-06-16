@@ -7,7 +7,7 @@ export function ClosingCta() {
         className="reveal relative overflow-hidden text-center text-white shadow-lg-soft"
         style={{
           borderRadius: "var(--r-xl)",
-          background: "radial-gradient(120% 140% at 0% 0%, #1e1b4b 0%, #312e81 45%, #4f46e5 100%)",
+          background: "radial-gradient(120% 140% at 0% 0%, #0a1b3d 0%, #14306e 45%, #2563eb 100%)",
           padding: "64px 56px",
         }}
       >

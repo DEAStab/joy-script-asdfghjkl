@@ -23,7 +23,7 @@ const SIGNALS = [
     ev: <>TANGO detected 9 sequential peels · timing anomaly +2σ</>,
   },
   {
-    color: "#4f46e5",
+    color: "#2563eb",
     name: "Mixer proximity",
     pts: "+18",
     ev: (
@@ -51,7 +51,7 @@ export function ProductMock() {
         style={{
           inset: "-8% 6% auto 6%",
           height: "60%",
-          background: "radial-gradient(60% 80% at 50% 0%, rgba(79,70,229,.22), transparent 70%)",
+          background: "radial-gradient(60% 80% at 50% 0%, rgba(37,99,235,.22), transparent 70%)",
           filter: "blur(10px)",
         }}
       />
@@ -235,14 +235,14 @@ export function ProductMock() {
               >
                 <defs>
                   <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0" stopColor="#4f46e5" stopOpacity=".22" />
-                    <stop offset="1" stopColor="#4f46e5" stopOpacity="0" />
+                    <stop offset="0" stopColor="#2563eb" stopOpacity=".22" />
+                    <stop offset="1" stopColor="#2563eb" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 <path
                   d="M0,150 C40,140 60,120 90,118 C120,116 140,96 170,82 C200,68 220,84 250,58 C280,34 300,40 320,26"
                   fill="none"
-                  stroke="#4f46e5"
+                  stroke="#2563eb"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                 />
@@ -258,13 +258,13 @@ export function ProductMock() {
                   strokeDasharray="4 4"
                   opacity=".8"
                 />
-                <circle cx="250" cy="58" r="4" fill="#4f46e5" />
-                <circle cx="250" cy="58" r="8" fill="#4f46e5" opacity=".18" />
+                <circle cx="250" cy="58" r="4" fill="#2563eb" />
+                <circle cx="250" cy="58" r="8" fill="#2563eb" opacity=".18" />
               </svg>
             </div>
             <div className="text-ink-mute mt-3 flex gap-3.5 text-[11.5px]">
               <span className="inline-flex items-center gap-1.5">
-                <i className="h-[9px] w-[9px] rounded-full" style={{ background: "#4f46e5" }} />
+                <i className="h-[9px] w-[9px] rounded-full" style={{ background: "#2563eb" }} />
                 Risk-weighted volume
               </span>
               <span className="inline-flex items-center gap-1.5">

@@ -51,10 +51,10 @@
   --ink-3: #6b7280;
   --line: #e6e8ef;
   --line-2: #eef0f6;
-  --accent: #4f46e5;
-  --accent-2: #6366f1;
-  --accent-soft: #eef0fe;
-  --accent-ink: #4338ca;
+  --accent: #2563eb;
+  --accent-2: #3b82f6;
+  --accent-soft: #e7f0fe;
+  --accent-ink: #1d4ed8;
   --green: #0f9d6b;
   --green-soft: #e6f7ef;
   --amber: #c2820a;
@@ -253,7 +253,7 @@
 }
 .btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.32);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
 }
 .btn-ghost {
   background: #fff;

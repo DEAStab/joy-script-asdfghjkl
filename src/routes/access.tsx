@@ -88,7 +88,7 @@ function AccessPage() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[420px]"
         style={{
-          background: "radial-gradient(70% 55% at 50% -8%, rgba(99,102,241,.12), transparent 60%)",
+          background: "radial-gradient(70% 55% at 50% -8%, rgba(59,130,246,.12), transparent 60%)",
         }}
       />
       <div className="relative mx-auto max-w-[680px]">

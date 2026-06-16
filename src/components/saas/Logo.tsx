@@ -1,7 +1,7 @@
 /**
  * The slashed-zero "00bit" brand mark, ported verbatim from the approved
  * mockup (public/revamp/revamp-2-saas.html). Two slashed ellipses inside a
- * rounded indigo gradient tile, followed by the "PreCog by 00bit" wordmark.
+ * rounded blue gradient tile, followed by the "PreCog by 00bit" wordmark.
  */
 export function LogoMark() {
   return (
