@@ -10,7 +10,7 @@ export function Hero() {
         className="absolute inset-0 -z-20"
         style={{
           background:
-            "radial-gradient(70% 55% at 50% -8%, rgba(99,102,241,.14), transparent 60%), radial-gradient(40% 40% at 88% 10%, rgba(56,189,248,.10), transparent 60%)",
+            "radial-gradient(70% 55% at 50% -8%, rgba(59,130,246,.14), transparent 60%), radial-gradient(40% 40% at 88% 10%, rgba(56,189,248,.10), transparent 60%)",
         }}
       />
       {/* fading grid */}
