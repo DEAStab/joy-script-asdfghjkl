@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PreCog by 00bit — Blockchain intelligence, built for analysts</title>
+<meta name="description" content="PreCog is an AI-native blockchain analytics platform — scoring wallets, naming laundering patterns, and surfacing auditable evidence before the headline writes itself." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f7f8fb;
+    --bg-soft-2: #f1f3f9;
+    --ink: #0e1018;
+    --ink-2: #3c4254;
+    --ink-3: #6b7280;
+    --line: #e6e8ef;
+    --line-2: #eef0f6;
+    --accent: #4f46e5;
+    --accent-2: #6366f1;
+    --accent-soft: #eef0fe;
+    --accent-ink: #4338ca;
+    --green: #0f9d6b;
+    --green-soft: #e6f7ef;
+    --amber: #c2820a;
+    --amber-soft: #fdf3df;
+    --red: #d4503a;
+    --red-soft: #fcefec;
+    --shadow-sm: 0 1px 2px rgba(16,18,24,.04), 0 1px 3px rgba(16,18,24,.06);
+    --shadow-md: 0 4px 12px rgba(16,18,24,.05), 0 12px 32px rgba(16,18,24,.07);
+    --shadow-lg: 0 8px 24px rgba(16,18,24,.06), 0 28px 64px rgba(30,34,60,.12);
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 22px;
+    --maxw: 1180px;
+    --ease: cubic-bezier(.22,.61,.36,1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.55;
+  }
+  h1, h2, h3, h4 { margin: 0; letter-spacing: -0.02em; line-height: 1.1; }
+  p { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font: inherit; font-weight: 600; font-size: 15px;
+    padding: 11px 18px; border-radius: 10px; cursor: pointer;
+    border: 1px solid transparent; transition: transform .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease), border-color .18s var(--ease);
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: linear-gradient(180deg, var(--accent-2), var(--accent));
+    color: #fff; box-shadow: 0 1px 1px rgba(255,255,255,.2) inset, var(--shadow-sm);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(79,70,229,.32); }
+  .btn-ghost { background: #fff; color: var(--ink); border-color: var(--line); box-shadow: var(--shadow-sm); }
+  .btn-ghost:hover { transform: translateY(-1px); border-color: #d6d9e6; box-shadow: var(--shadow-md); }
+  .btn-lg { padding: 14px 24px; font-size: 16px; border-radius: 12px; }
+  .arrow { transition: transform .18s var(--ease); }
+  .btn:hover .arrow { transform: translateX(3px); }
+
+  /* ---------- Nav ---------- */
+  header.nav {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(255,255,255,.72);
+    backdrop-filter: saturate(180%) blur(14px);
+    -webkit-backdrop-filter: saturate(180%) blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s var(--ease), background .25s var(--ease);
+  }
+  header.nav.scrolled { border-bottom-color: var(--line); background: rgba(255,255,255,.82); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 17px; letter-spacing: -0.03em; }
+  .brand .logo {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: linear-gradient(150deg, var(--accent-2), var(--accent));
+    display: grid; place-items: center; box-shadow: var(--shadow-sm);
+  }
+  .brand .by { color: var(--ink-3); font-weight: 500; font-size: 13px; }
+  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links a.link {
+    color: var(--ink-2); font-weight: 500; font-size: 14.5px;
+    padding: 8px 12px; border-radius: 8px; transition: color .15s, background .15s;
+  }
+  .nav-links a.link:hover { color: var(--ink); background: var(--bg-soft-2); }
+  .nav-cta { display: flex; align-items: center; gap: 10px; }
+  .nav-cta .signin { color: var(--ink-2); font-weight: 600; font-size: 14.5px; padding: 8px 10px; border-radius: 8px; }
+  .nav-cta .signin:hover { color: var(--ink); }
+
+  .menu-btn { display: none; background: #fff; border: 1px solid var(--line); border-radius: 9px; width: 42px; height: 40px; cursor: pointer; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+  .menu-btn svg { width: 20px; height: 20px; stroke: var(--ink); }
+
+  .mobile-menu { display: none; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: 76px 0 40px; }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background:
+      radial-gradient(70% 55% at 50% -8%, rgba(99,102,241,.14), transparent 60%),
+      radial-gradient(40% 40% at 88% 10%, rgba(56,189,248,.10), transparent 60%);
+  }
+  .grid-fade {
+    position: absolute; inset: 0 0 auto 0; height: 540px; z-index: -1; pointer-events: none;
+    background-image: linear-gradient(var(--line-2) 1px, transparent 1px), linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
+    background-size: 46px 46px;
+    -webkit-mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(70% 60% at 50% 30%, #000 30%, transparent 75%);
+    opacity: .7;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 12px 6px 8px; font-size: 13px; font-weight: 600; color: var(--ink-2);
+    box-shadow: var(--shadow-sm);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+  .hero-head { max-width: 760px; margin: 0 auto; text-align: center; }
+  .hero h1 {
+    font-size: clamp(2.45rem, 6vw, 4rem); font-weight: 800; margin: 22px 0 0;
+    letter-spacing: -0.035em;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(100deg, var(--accent) 10%, var(--accent-2) 55%, #38bdf8 110%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero .sub { font-size: clamp(1.02rem, 2vw, 1.2rem); color: var(--ink-2); margin: 22px auto 0; max-width: 620px; }
+  .hero-cta { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+
+  /* ---------- Product mock ---------- */
+  .mock-frame {
+    margin: 56px auto 0; max-width: 1000px; position: relative;
+  }
+  .mock-glow { position: absolute; inset: -8% 6% auto 6%; height: 60%; z-index: -1;
+    background: radial-gradient(60% 80% at 50% 0%, rgba(79,70,229,.22), transparent 70%); filter: blur(10px); }
+  .mock {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl);
+    box-shadow: var(--shadow-lg); overflow: hidden;
+  }
+  .mock-bar { display: flex; align-items: center; gap: 14px; padding: 13px 18px; border-bottom: 1px solid var(--line-2); background: var(--bg-soft); }
+  .traffic { display: flex; gap: 7px; }
+  .traffic i { width: 11px; height: 11px; border-radius: 50%; background: #e2e4ee; }
+  .mock-url { flex: 1; display: flex; align-items: center; gap: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 12.5px; color: var(--ink-3); max-width: 360px; }
+  .mock-url svg { width: 13px; height: 13px; }
+  .mock-body { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; }
+  .mock-main { padding: 24px 26px; border-right: 1px solid var(--line-2); }
+  .mock-side { padding: 24px 26px; background: linear-gradient(180deg, #fff, var(--bg-soft)); }
+
+  .addr-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .addr { display: flex; align-items: center; gap: 11px; }
+  .addr .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--accent-soft); display: grid; place-items: center; color: var(--accent); }
+  .addr .ic svg { width: 19px; height: 19px; }
+  .addr .hash { font-size: 14px; font-weight: 600; }
+  .addr .meta { font-size: 12px; color: var(--ink-3); }
+  .tag { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em; }
+  .tag.high { color: var(--red); background: var(--red-soft); }
+
+  .score-block { display: flex; align-items: center; gap: 22px; margin-top: 22px; }
+  .ring { position: relative; width: 118px; height: 118px; flex: none; }
+  .ring svg { transform: rotate(-90deg); }
+  .ring .num { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+  .ring .num b { font-size: 30px; font-weight: 800; letter-spacing: -0.04em; }
+  .ring .num span { font-size: 11px; color: var(--ink-3); font-weight: 600; }
+  .score-meta h4 { font-size: 15px; }
+  .score-meta p { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+  .conf { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--green); background: var(--green-soft); padding: 4px 10px; border-radius: 999px; }
+
+  .signals { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .sig-h { font-size: 11.5px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .08em; }
+  .sig { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 11px 13px; border: 1px solid var(--line-2); border-radius: 10px; background: #fff; }
+  .sig .name { font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; }
+  .sig .ev { grid-column: 1 / -1; font-size: 11.5px; color: var(--ink-3); }
+  .sig .ev .mono { color: var(--accent-ink); }
+  .sig .pts { font-size: 13px; font-weight: 700; color: var(--ink); }
+  .sdot { width: 7px; height: 7px; border-radius: 2px; }
+
+  .side-h { font-size: 12px; font-weight: 700; color: var(--ink-3); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 14px; }
+  /* graph */
+  .graph { position: relative; height: 188px; border: 1px solid var(--line-2); border-radius: var(--r-md); background:
+    repeating-linear-gradient(0deg, transparent 0 31px, var(--line-2) 31px 32px); overflow: hidden; }
+  .spark { position: absolute; inset: 0; }
+  .legend { display: flex; gap: 14px; margin-top: 12px; font-size: 11.5px; color: var(--ink-3); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 9px; height: 9px; border-radius: 50%; }
+  .hops { margin-top: 18px; display: flex; flex-direction: column; gap: 9px; }
+  .hop { display: flex; align-items: center; gap: 10px; font-size: 12.5px; }
+  .hop .n { width: 22px; height: 22px; flex: none; border-radius: 6px; background: var(--bg-soft-2); display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+  .hop .h { font-weight: 600; }
+  .hop .t { margin-left: auto; font-size: 11px; color: var(--ink-3); }
+
+  /* ---------- Trusted ---------- */
+  .trusted { padding: 46px 0 8px; }
+  .trusted p { text-align: center; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); }
+  .marks { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 46px; margin-top: 26px; opacity: .82; }
+  .mark { display: inline-flex; align-items: center; gap: 9px; color: var(--ink-3); font-weight: 700; font-size: 16px; letter-spacing: -0.01em; filter: grayscale(1); }
+  .mark svg { width: 22px; height: 22px; }
+
+  /* ---------- Metrics ---------- */
+  .metrics { padding: 30px 0 6px; }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .metric { background: var(--bg-soft); border: 1px solid var(--line-2); border-radius: var(--r-lg); padding: 26px; }
+  .metric b { font-size: clamp(2rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -0.04em; display: block; }
+  .metric .lbl { color: var(--ink-2); font-size: 14px; margin-top: 6px; }
+  .metric b .u { font-size: .55em; color: var(--accent); font-weight: 700; }
+
+  /* ---------- Section shell ---------- */
+  section.band { padding: 96px 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent-ink); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .eyebrow::before { content: ""; width: 18px; height: 1.5px; background: var(--accent); display: inline-block; border-radius: 2px; }
+  .sec-head { max-width: 660px; }
+  .sec-head.center { margin: 0 auto; text-align: center; }
+  .sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; margin-top: 16px; letter-spacing: -0.03em; }
+  .sec-head p { color: var(--ink-2); font-size: 1.08rem; margin-top: 16px; }
+
+  /* ---------- Modules ---------- */
+  .modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+  .module {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px;
+    box-shadow: var(--shadow-sm); transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+    position: relative; overflow: hidden;
+  }
+  .module::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: linear-gradient(90deg, var(--accent-2), #38bdf8); opacity: 0; transition: opacity .22s var(--ease); }
+  .module:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #d9dcec; }
+  .module:hover::after { opacity: 1; }
+  .module .mic { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); margin-bottom: 18px; }
+  .module .mic svg { width: 23px; height: 23px; }
+  .module .name { font-size: 13px; font-weight: 800; letter-spacing: .08em; color: var(--accent-ink); }
+  .module h3 { font-size: 1.3rem; margin-top: 4px; }
+  .module .tagline { font-size: 14px; color: var(--ink-3); font-style: italic; margin-top: 6px; }
+  .module .desc { font-size: 14.5px; color: var(--ink-2); margin-top: 14px; }
+  .module ul { list-style: none; padding: 0; margin: 16px 0 0; display: flex; flex-direction: column; gap: 8px; }
+  .module li { font-size: 13.5px; color: var(--ink-2); display: flex; gap: 9px; align-items: flex-start; }
+  .module li svg { width: 16px; height: 16px; flex: none; margin-top: 2px; color: var(--accent); }
+
+  /* ---------- How it works ---------- */
+  .how { background: var(--bg-soft); border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 52px; counter-reset: step; }
+  .step { position: relative; }
+  .step .nbox { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+  .step .num { width: 46px; height: 46px; border-radius: 12px; background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); display: grid; place-items: center; font-weight: 800; font-size: 17px; color: var(--accent); }
+  .step .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .step h3 { font-size: 1.2rem; }
+  .step p { color: var(--ink-2); font-size: 14.5px; margin-top: 10px; }
+  .step code { font-family: "JetBrains Mono", monospace; font-size: 12px; background: var(--accent-soft); color: var(--accent-ink); padding: 2px 7px; border-radius: 6px; }
+
+  /* ---------- Transparency ---------- */
+  .transp-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .transp .quote { font-size: clamp(1.6rem, 3.4vw, 2.4rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+  .transp .quote .grad { background: linear-gradient(100deg, var(--accent), #38bdf8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .transp .body { color: var(--ink-2); margin-top: 20px; font-size: 1.05rem; }
+  .transp .checks { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+  .transp .checks div { display: flex; gap: 11px; align-items: flex-start; font-size: 14.5px; color: var(--ink); }
+  .transp .checks svg { width: 20px; height: 20px; flex: none; color: var(--green); margin-top: 1px; }
+
+  .breakdown { background: #fff; border: 1px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-md); padding: 26px; }
+  .breakdown .bd-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 16px; border-bottom: 1px solid var(--line-2); }
+  .breakdown .bd-top b { font-size: 15px; }
+  .breakdown .bd-top .tot { font-size: 13px; color: var(--ink-3); }
+  .breakdown .bd-top .tot b { font-size: 22px; color: var(--red); letter-spacing: -0.03em; }
+  .bd-row { padding: 15px 0; border-bottom: 1px solid var(--line-2); }
+  .bd-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .bd-row .top { display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; font-weight: 600; }
+  .bd-row .top .w { color: var(--ink-3); font-weight: 700; font-family: "JetBrains Mono", monospace; font-size: 12px; }
+  .bar { height: 7px; border-radius: 999px; background: var(--bg-soft-2); margin-top: 9px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+  .bd-row .src { font-size: 11.5px; color: var(--ink-3); margin-top: 8px; }
+  .bd-row .src .mono { color: var(--accent-ink); font-weight: 500; }
+
+  /* ---------- Closing CTA ---------- */
+  .cta-band { padding: 40px 0 100px; }
+  .cta-card {
+    position: relative; overflow: hidden; border-radius: var(--r-xl);
+    background: radial-gradient(120% 140% at 0% 0%, #1e1b4b 0%, #312e81 45%, #4f46e5 100%);
+    color: #fff; padding: 64px 56px; text-align: center; box-shadow: var(--shadow-lg);
+  }
+  .cta-card::before { content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 38px 38px; -webkit-mask-image: radial-gradient(60% 80% at 70% 20%, #000, transparent 70%); mask-image: radial-gradient(60% 80% at 70% 20%, #000, transparent 70%); }
+  .cta-card > * { position: relative; }
+  .cta-card h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.03em; }
+  .cta-card p { color: rgba(255,255,255,.82); margin: 18px auto 0; max-width: 520px; font-size: 1.08rem; }
+  .cta-card .btns { display: flex; gap: 12px; justify-content: center; margin-top: 30px; flex-wrap: wrap; }
+  .btn-white { background: #fff; color: var(--accent-ink); }
+  .btn-white:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+  .btn-outline { background: rgba(255,255,255,.08); color: #fff; border-color: rgba(255,255,255,.28); }
+  .btn-outline:hover { background: rgba(255,255,255,.16); transform: translateY(-1px); }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 56px 0 40px; }
+  .foot-top { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
+  .foot-brand .brand { margin-bottom: 14px; }
+  .foot-brand p { color: var(--ink-3); font-size: 14px; max-width: 320px; }
+  .foot-brand .quiet { color: var(--ink-2); font-size: 13.5px; font-style: italic; margin-top: 14px; }
+  .foot-col h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 14px; font-weight: 700; }
+  .foot-col a { display: block; color: var(--ink-2); font-size: 14px; padding: 6px 0; transition: color .15s; }
+  .foot-col a:hover { color: var(--accent-ink); }
+  .foot-bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--line-2); flex-wrap: wrap; }
+  .foot-bottom p { color: var(--ink-3); font-size: 13px; }
+  .foot-bottom .audit { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-2); }
+  .foot-bottom .audit .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px var(--green-soft); }
+
+  /* ---------- Reveal ---------- */
+  .reveal { opacity: 0; transform: translateY(20px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 940px) {
+    .nav-links, .nav-cta .signin { display: none; }
+    .menu-btn { display: flex; }
+    .mock-body { grid-template-columns: 1fr; }
+    .mock-main { border-right: none; border-bottom: 1px solid var(--line-2); }
+    .modules, .steps, .metric-grid { grid-template-columns: 1fr; }
+    .transp-grid { grid-template-columns: 1fr; gap: 34px; }
+    .foot-top { grid-template-columns: 1fr 1fr; }
+    .foot-brand { grid-column: 1 / -1; }
+    section.band { padding: 72px 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding: 0 18px; }
+    .hero { padding: 48px 0 30px; }
+    .score-block { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .cta-card { padding: 44px 22px; }
+    .foot-top { grid-template-columns: 1fr; gap: 28px; }
+    .mock-url { display: none; }
+    .hero-cta .btn, .cta-card .btns .btn { width: 100%; }
+  }
+
+  /* Mobile menu panel */
+  .mobile-menu {
+    position: fixed; inset: 66px 0 0 0; z-index: 55; background: rgba(255,255,255,.98);
+    backdrop-filter: blur(10px); padding: 22px; flex-direction: column; gap: 6px;
+    transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .mobile-menu.open { display: flex; opacity: 1; transform: none; pointer-events: auto; }
+  .mobile-menu a { padding: 14px 12px; font-size: 17px; font-weight: 600; border-radius: 10px; color: var(--ink); }
+  .mobile-menu a:hover { background: var(--bg-soft-2); }
+  .mobile-menu .btn { margin-top: 12px; width: 100%; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="PreCog by 00bit home">
+      <span class="logo" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4.5v9L12 22l-8-6.5v-9L12 2z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" stroke="#fff" stroke-width="1.6"/></svg>
+      </span>
+      <span>PreCog <span class="by">by 00bit</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a class="link" href="#modules">Modules</a>
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#transparency">Transparency</a>
+      <a class="link" href="mailto:reply@00bit.io">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="signin" href="/access">Sign in</a>
+      <a class="btn btn-primary" href="/access">Request access</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#modules">Modules</a>
+  <a href="#how">How it works</a>
+  <a href="#transparency">Transparency</a>
+  <a href="mailto:reply@00bit.io">Contact</a>
+  <a class="btn btn-primary" href="/access">Request access</a>
+</nav>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="grid-fade" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-head">
+        <span class="pill"><span class="dot" aria-hidden="true"></span> AI-native blockchain intelligence</span>
+        <h1>Blockchain intelligence,<br><span class="grad">built for analysts.</span></h1>
+        <p class="sub">PreCog scores wallets, names laundering patterns, and surfaces the evidence — before the headline writes itself.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="/access">Request access <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+        </div>
+      </div>
+
+      <!-- PRODUCT UI MOCK -->
+      <div class="mock-frame reveal">
+        <div class="mock-glow" aria-hidden="true"></div>
+        <div class="mock" role="img" aria-label="PreCog dashboard showing a wallet with a risk score of 87 out of 100 marked high risk, with a list of named contributing signals, a confidence indicator, and a lineage trace across hops.">
+          <div class="mock-bar">
+            <div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="mock-url">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+              app.00bit.io / precog / wallet / 0x4f…a91c
+            </div>
+          </div>
+          <div class="mock-body">
+            <!-- main -->
+            <div class="mock-main">
+              <div class="addr-row">
+                <div class="addr">
+                  <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h13a3 3 0 013 3v6a3 3 0 01-3 3H5a2 2 0 01-2-2V7z"/><path d="M3 7l3-3h9l2 3"/><circle cx="16.5" cy="13" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+                  <div>
+                    <div class="hash mono">0x4f3a…d2a91c</div>
+                    <div class="meta">Ethereum · first seen 2023</div>
+                  </div>
+                </div>
+                <span class="tag high">HIGH RISK</span>
+              </div>
+
+              <div class="score-block">
+                <div class="ring" aria-hidden="true">
+                  <svg width="118" height="118" viewBox="0 0 118 118">
+                    <circle cx="59" cy="59" r="50" fill="none" stroke="#eef0f6" stroke-width="11"/>
+                    <circle cx="59" cy="59" r="50" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round"
+                      stroke-dasharray="314.2" stroke-dashoffset="40.8"/>
+                    <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#d4503a"/>
+                    </linearGradient></defs>
+                  </svg>
+                  <div class="num"><b>87</b><span>/ 100</span></div>
+                </div>
+                <div class="score-meta">
+                  <h4>Composite risk score</h4>
+                  <p>Weighted sum of 5 named signals across 3 chains.</p>
+                  <span class="conf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> 94% confidence</span>
+                </div>
+              </div>
+
+              <div class="signals">
+                <div class="sig-h">Contributing signals</div>
+                <div class="sig">
+                  <div class="name"><span class="sdot" style="background:#d4503a"></span> Sanctioned exposure</div>
+                  <div class="pts">+34</div>
+                  <div class="ev">2 hops from <span class="mono">OFAC SDN</span> listed address · source confidence high</div>
+                </div>
+                <div class="sig">
+                  <div class="name"><span class="sdot" style="background:#c2820a"></span> Peel-chain pattern</div>
+                  <div class="pts">+22</div>
+                  <div class="ev">TANGO detected 9 sequential peels · timing anomaly +2σ</div>
+                </div>
+                <div class="sig">
+                  <div class="name"><span class="sdot" style="background:#4f46e5"></span> Mixer proximity</div>
+                  <div class="pts">+18</div>
+                  <div class="ev">Direct inflow from flagged pool · <span class="mono">0x9b…f2</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- side -->
+            <div class="mock-side">
+              <div class="side-h">Exposure over time</div>
+              <div class="graph">
+                <svg class="spark" viewBox="0 0 320 188" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#4f46e5" stop-opacity=".22"/>
+                      <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0,150 C40,140 60,120 90,118 C120,116 140,96 170,82 C200,68 220,84 250,58 C280,34 300,40 320,26"
+                    fill="none" stroke="#4f46e5" stroke-width="2.4" stroke-linecap="round"/>
+                  <path d="M0,150 C40,140 60,120 90,118 C120,116 140,96 170,82 C200,68 220,84 250,58 C280,34 300,40 320,26 L320,188 L0,188 Z" fill="url(#fill)"/>
+                  <path d="M0,168 C50,164 70,158 100,156 C140,152 160,148 200,140 C240,132 270,138 320,128"
+                    fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 4" opacity=".8"/>
+                  <circle cx="250" cy="58" r="4" fill="#4f46e5"/><circle cx="250" cy="58" r="8" fill="#4f46e5" opacity=".18"/>
+                </svg>
+              </div>
+              <div class="legend">
+                <span><i style="background:#4f46e5"></i> Risk-weighted volume</span>
+                <span><i style="background:#38bdf8"></i> Counterparties</span>
+              </div>
+
+              <div class="side-h" style="margin-top:22px">PEDIGRID lineage</div>
+              <div class="hops">
+                <div class="hop"><span class="n">0</span><span class="h mono">0x4f3a…91c</span><span class="t">subject</span></div>
+                <div class="hop"><span class="n">1</span><span class="h mono">0x71c0…8e</span><span class="t">peel</span></div>
+                <div class="hop"><span class="n">2</span><span class="h mono">0x9b2d…f2</span><span class="t">flagged pool</span></div>
+                <div class="hop"><span class="n">3</span><span class="h mono">SDN-listed</span><span class="t" style="color:var(--red)">known-bad</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRUSTED ============ -->
+  <section class="trusted wrap reveal" aria-label="Trusted by">
+    <p>Trusted by analysts, investigators &amp; compliance teams</p>
+    <div class="marks">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg> Northgate</span>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg> Meridian Labs</span>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l8-3 8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg> Sentry FI</span>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg> Aperture</span>
+      <span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1 3-6z"/></svg> Lumen Trust</span>
+    </div>
+  </section>
+
+  <!-- ============ METRICS ============ -->
+  <section class="metrics wrap">
+    <div class="metric-grid">
+      <div class="metric reveal"><b>14M<span class="u">+</span></b><div class="lbl">Transactions scored across live chains</div></div>
+      <div class="metric reveal"><b>6</b><div class="lbl">Blockchains supported &amp; growing</div></div>
+      <div class="metric reveal"><b>&lt;3s<span class="u"></span></b><div class="lbl">Median time to a full risk score</div></div>
+    </div>
+  </section>
+
+  <!-- ============ MODULES ============ -->
+  <section class="band wrap" id="modules">
+    <div class="sec-head reveal">
+      <span class="eyebrow">The modules</span>
+      <h2>Three engines. One verdict.</h2>
+      <p>Every PreCog score is assembled from purpose-built engines — each reads the chain differently, and each shows its work.</p>
+    </div>
+    <div class="modules">
+      <article class="module reveal">
+        <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="9" r="2.5"/><circle cx="9" cy="18" r="2.5"/><path d="M8 7l8 1M8 8l1 8M16 11l-6 6"/></svg></div>
+        <div class="name">ATLAS</div>
+        <h3>Exposure mapping</h3>
+        <div class="tagline">"Maps where the money has been."</div>
+        <p class="desc">Walks the multi-chain transaction graph outward from a single address, scoring each connection by distance, volume, and source confidence.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Distance-weighted graph traversal</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Cross-chain counterparty resolution</li>
+        </ul>
+      </article>
+      <article class="module reveal">
+        <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h3l2-7 4 14 2-9 2 4h5"/></svg></div>
+        <div class="name">TANGO</div>
+        <h3>Pattern detection</h3>
+        <div class="tagline">"Reads the rhythm of the chain."</div>
+        <p class="desc">Real-time detection of the behaviors laundering leaves behind — fan-out, peel chains, dormancy, and timing anomalies as they unfold.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Fan-out &amp; peel-chain signatures</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Dormancy &amp; timing-anomaly scoring</li>
+        </ul>
+      </article>
+      <article class="module reveal">
+        <div class="mic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M12 7.5v4M12 11.5L6 16.5M12 11.5l6 5"/></svg></div>
+        <div class="name">PEDIGRID</div>
+        <h3>Lineage tracing</h3>
+        <div class="tagline">"Traces the bloodline of an address."</div>
+        <p class="desc">Resolves N-hop lineage across known-bad wallets, weighting each path by distance and provenance to expose inherited risk.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> N-hop lineage to known-bad sets</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Provenance-weighted scoring</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section class="band how" id="how">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From raw chain to defensible verdict.</h2>
+        <p>Three stages turn billions of transactions into a single score you can stand behind in a report.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="nbox"><span class="num">01</span><span class="line" aria-hidden="true"></span></div>
+          <h3>Ingest</h3>
+          <p>We index and normalize activity across <strong>6 chains</strong> into one consistent graph — addresses, transfers, contracts, and labels aligned to a common model.</p>
+        </div>
+        <div class="step reveal">
+          <div class="nbox"><span class="num">02</span><span class="line" aria-hidden="true"></span></div>
+          <h3>Score</h3>
+          <p>Named signals each return a <code>sub-score</code> + <code>confidence</code> + <code>evidence</code>. ATLAS, TANGO and PEDIGRID run in parallel against the normalized graph.</p>
+        </div>
+        <div class="step reveal">
+          <div class="nbox"><span class="num">03</span><span class="line" aria-hidden="true"></span></div>
+          <h3>Report</h3>
+          <p>Signals collapse into one weighted risk score — with the full reasoning attached. Export an audit-ready trail, not a number.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TRANSPARENCY ============ -->
+  <section class="band wrap transp" id="transparency">
+    <div class="transp-grid">
+      <div class="reveal">
+        <span class="eyebrow">Transparency</span>
+        <div class="quote" style="margin-top:16px">No black boxes. <span class="grad">Every score shows its work.</span></div>
+        <p class="body">A risk score you can't explain is a liability. Every PreCog verdict is a weighted sum of named signals — and each signal carries the evidence that produced it: the source, the flagged address, the exact number of hops.</p>
+        <div class="checks">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Every weight, signal, and source is inspectable</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Evidence traced to OFAC SDN, flagged addresses &amp; hops</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg> Export a report that holds up under review</div>
+        </div>
+      </div>
+
+      <div class="breakdown reveal" role="img" aria-label="Score breakdown: composite 87 risk score built from sanctioned exposure weighted 0.40, peel-chain pattern weighted 0.25, mixer proximity weighted 0.20, and dormant reactivation weighted 0.15, each with its evidence source.">
+        <div class="bd-top">
+          <b>Score breakdown</b>
+          <div class="tot">Composite&nbsp; <b>87</b></div>
+        </div>
+        <div class="bd-row">
+          <div class="top"><span>Sanctioned exposure</span><span class="w">w 0.40</span></div>
+          <div class="bar"><i style="width:88%"></i></div>
+          <div class="src">source <span class="mono">OFAC SDN</span> · 2 hops · confidence high</div>
+        </div>
+        <div class="bd-row">
+          <div class="top"><span>Peel-chain pattern</span><span class="w">w 0.25</span></div>
+          <div class="bar"><i style="width:72%"></i></div>
+          <div class="src">TANGO · 9 sequential peels · timing +2σ</div>
+        </div>
+        <div class="bd-row">
+          <div class="top"><span>Mixer proximity</span><span class="w">w 0.20</span></div>
+          <div class="bar"><i style="width:64%"></i></div>
+          <div class="src">flagged pool <span class="mono">0x9b2d…f2</span> · 1 hop</div>
+        </div>
+        <div class="bd-row">
+          <div class="top"><span>Dormant reactivation</span><span class="w">w 0.15</span></div>
+          <div class="bar"><i style="width:41%"></i></div>
+          <div class="src">inactive 412 days → burst of 31 tx</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CLOSING CTA ============ -->
+  <section class="cta-band wrap">
+    <div class="cta-card reveal">
+      <h2>See it before it happens.</h2>
+      <p>Request access to PreCog and start scoring wallets, tracing lineage, and exporting evidence your team can defend.</p>
+      <div class="btns">
+        <a class="btn btn-white btn-lg" href="/access">Request access <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-outline btn-lg" href="#how">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top">
+          <span class="logo" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2l8 4.5v9L12 22l-8-6.5v-9L12 2z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="11" r="3" stroke="#fff" stroke-width="1.6"/></svg></span>
+          <span>PreCog <span class="by">by 00bit</span></span>
+        </a>
+        <p>An AI-native blockchain analytics platform for analysts and investigators — auditable evidence, no black boxes.</p>
+        <p class="quiet">Operated quietly. Audited openly.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Product</h5>
+        <a href="#modules">Modules</a>
+        <a href="#how">How it works</a>
+        <a href="#transparency">Transparency</a>
+        <a href="/access">Request access</a>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <a href="mailto:reply@00bit.io">Contact</a>
+        <a href="/access">Sign in</a>
+        <a href="#transparency">Audit &amp; evidence</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p>00bit · © <span id="yr">2026</span> · All rights reserved.</p>
+      <span class="audit"><span class="dot" aria-hidden="true"></span> Systems operational · Audited openly</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // year
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  // nav scrolled state
+  var nav = document.getElementById('nav');
+  var onScroll = function(){ nav.classList.toggle('scrolled', window.scrollY > 8); };
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  // mobile menu
+  var menuBtn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); menuBtn.setAttribute('aria-expanded','false'); });
+  });
+
+  // reveal on scroll
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>

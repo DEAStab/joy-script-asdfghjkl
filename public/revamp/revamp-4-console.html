@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PreCog by 00bit — Blockchain intelligence you can defend</title>
+<meta name="description" content="PreCog is an AI-native blockchain analytics platform — scoring wallets, naming laundering patterns, and surfacing auditable evidence." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0f17;
+    --bg-2:#0e131d;
+    --panel:#121826;
+    --panel-2:#0f1521;
+    --line:#1e2737;
+    --line-2:#283248;
+    --ink:#eef2f8;
+    --ink-2:#aab4c6;
+    --ink-3:#6f7c92;
+    --accent:#3b6bff;
+    --accent-2:#6f93ff;
+    --accent-soft:rgba(59,107,255,0.12);
+    --good:#3ddc97;
+    --warn:#ffb454;
+    --bad:#ff6b6b;
+    --radius:6px;
+    --maxw:1200px;
+    --gut:24px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-0.02em;line-height:1.12;}
+  p{margin:0;}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut);}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:11px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    color:var(--accent-2);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px;height:1px;background:var(--accent);display:inline-block;
+  }
+  :focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:3px;}
+
+  /* ---------- Nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,15,23,0.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    height:64px;
+  }
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:-0.01em;}
+  .brand .mark{
+    width:24px;height:24px;border:1px solid var(--line-2);border-radius:5px;
+    display:grid;place-items:center;background:var(--panel);
+  }
+  .brand .mark svg{display:block;}
+  .brand small{
+    font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:0.16em;
+    color:var(--ink-3);text-transform:uppercase;
+  }
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{
+    font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:0.08em;
+    color:var(--ink-2);transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:0.04em;
+    padding:10px 18px;border-radius:var(--radius);
+    border:1px solid var(--accent);background:var(--accent);color:#fff;
+    transition:background .15s ease,transform .12s ease,box-shadow .15s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{background:#2f5bf0;box-shadow:0 0 0 4px var(--accent-soft);}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2);}
+  .btn.ghost:hover{border-color:var(--accent-2);background:var(--panel);box-shadow:none;}
+  .btn svg{transition:transform .15s ease;}
+  .btn:hover svg{transform:translateX(2px);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .menu-toggle{
+    display:none;background:transparent;border:1px solid var(--line-2);border-radius:5px;
+    width:40px;height:38px;cursor:pointer;color:var(--ink);
+  }
+  .menu-toggle svg{display:block;margin:0 auto;}
+  .mobile-menu{display:none;border-top:1px solid var(--line);background:var(--bg-2);}
+  .mobile-menu a{
+    display:block;padding:15px var(--gut);border-bottom:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:0.06em;color:var(--ink-2);
+  }
+  .mobile-menu .btn{margin:16px var(--gut);justify-content:center;}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .hero-grid-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;
+    opacity:0.35;
+    mask-image:radial-gradient(120% 90% at 75% 12%,#000 25%,transparent 72%);
+    -webkit-mask-image:radial-gradient(120% 90% at 75% 12%,#000 25%,transparent 72%);
+  }
+  .hero-inner{
+    position:relative;display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;
+    align-items:center;padding:88px 0 76px;
+  }
+  .hero h1{font-size:clamp(2.4rem,5.2vw,4rem);letter-spacing:-0.035em;}
+  .hero .lede{
+    margin-top:22px;max-width:34ch;font-size:1.075rem;color:var(--ink-2);
+  }
+  .hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;align-items:center;}
+  .hero-trust{
+    margin-top:30px;display:flex;gap:22px;flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:0.04em;color:var(--ink-3);
+  }
+  .hero-trust span{display:inline-flex;align-items:center;gap:7px;}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--good);display:inline-block;}
+
+  /* hero viz */
+  .viz-card{
+    position:relative;background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;
+    box-shadow:0 30px 80px -40px rgba(0,0,0,0.8);
+  }
+  .viz-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px 16px;border-bottom:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.1em;color:var(--ink-3);
+  }
+  .viz-head .lights{display:flex;gap:6px;}
+  .viz-head .lights i{width:8px;height:8px;border-radius:50%;background:var(--line-2);display:block;}
+  .viz-body{padding:18px;}
+  .viz-svg{width:100%;height:auto;display:block;}
+  .node-pulse{transform-box:fill-box;transform-origin:center;}
+  @media (prefers-reduced-motion:no-preference){
+    .node-pulse{animation:pulse 3.2s ease-in-out infinite;}
+    .flow{stroke-dasharray:4 6;animation:flow 6s linear infinite;}
+    @keyframes pulse{0%,100%{opacity:.55;}50%{opacity:1;}}
+    @keyframes flow{to{stroke-dashoffset:-100;}}
+  }
+  .viz-foot{
+    display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);
+  }
+  .viz-foot div{
+    padding:13px 16px;border-right:1px solid var(--line);
+  }
+  .viz-foot div:last-child{border-right:0;}
+  .viz-foot .k{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-3);}
+  .viz-foot .v{font-family:"IBM Plex Mono",monospace;font-size:18px;margin-top:5px;color:var(--ink);}
+
+  /* ---------- Metrics strip ---------- */
+  .metrics{border-bottom:1px solid var(--line);background:var(--bg-2);}
+  .metrics-grid{
+    display:grid;grid-template-columns:repeat(6,1fr);
+  }
+  .metric{
+    padding:30px 22px;border-right:1px solid var(--line);
+  }
+  .metric:last-child{border-right:0;}
+  .metric .v{font-family:"IBM Plex Mono",monospace;font-size:1.55rem;letter-spacing:-0.01em;color:var(--ink);}
+  .metric .v b{color:var(--accent-2);font-weight:600;}
+  .metric .k{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:0.13em;text-transform:uppercase;color:var(--ink-3);}
+
+  /* ---------- Section shell ---------- */
+  section{padding:84px 0;}
+  .sec-head{max-width:62ch;margin-bottom:46px;}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.5rem);margin-top:16px;}
+  .sec-head p{margin-top:16px;color:var(--ink-2);font-size:1.05rem;}
+
+  /* ---------- Modules ---------- */
+  .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .module{
+    background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .module:hover{border-color:var(--line-2);transform:translateY(-3px);}
+  .module .tag{
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:0.18em;
+    text-transform:uppercase;color:var(--accent-2);
+  }
+  .module h3{font-size:1.45rem;margin-top:10px;font-family:"IBM Plex Mono",monospace;letter-spacing:-0.01em;}
+  .module .role{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.08em;color:var(--ink-3);margin-top:4px;}
+  .module .desc{margin-top:14px;color:var(--ink-2);font-size:0.96rem;}
+  .module .detail{margin-top:14px;color:var(--ink-3);font-size:0.86rem;border-top:1px solid var(--line);padding-top:14px;}
+  .module-viz{
+    margin-top:18px;background:var(--panel-2);border:1px solid var(--line);border-radius:5px;
+    padding:14px;
+  }
+  .module-viz svg{width:100%;height:auto;display:block;}
+
+  /* ---------- How it works ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--panel);}
+  .step{padding:30px 28px;border-right:1px solid var(--line);position:relative;}
+  .step:last-child{border-right:0;}
+  .step .num{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.16em;color:var(--accent-2);}
+  .step h3{font-size:1.3rem;margin-top:12px;}
+  .step p{margin-top:12px;color:var(--ink-2);font-size:0.96rem;}
+  .step .arrow{position:absolute;right:-9px;top:34px;color:var(--line-2);z-index:2;background:var(--panel);}
+
+  /* ---------- Transparency / evidence ---------- */
+  .transparency{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .trans-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:48px;align-items:start;}
+  .quote{font-size:clamp(1.8rem,3.6vw,2.6rem);letter-spacing:-0.03em;}
+  .quote span{color:var(--accent-2);}
+  .trans-list{margin-top:24px;display:flex;flex-direction:column;gap:14px;}
+  .trans-list li{list-style:none;display:flex;gap:12px;color:var(--ink-2);font-size:0.97rem;align-items:flex-start;}
+  .trans-list svg{flex-shrink:0;margin-top:3px;color:var(--accent-2);}
+  .artifact{
+    background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;
+    box-shadow:0 24px 60px -40px rgba(0,0,0,0.8);
+  }
+  .artifact-head{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px 16px;border-bottom:1px solid var(--line);
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:0.08em;color:var(--ink-3);
+  }
+  .badge{
+    font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:0.1em;
+    padding:4px 9px;border-radius:4px;border:1px solid var(--line-2);color:var(--ink-2);
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .badge .dot{background:var(--good);}
+  .artifact table{width:100%;border-collapse:collapse;font-family:"IBM Plex Mono",monospace;font-size:12.5px;}
+  .artifact th{
+    text-align:left;padding:11px 16px;color:var(--ink-3);font-weight:500;
+    letter-spacing:0.06em;font-size:10.5px;text-transform:uppercase;border-bottom:1px solid var(--line);
+    background:var(--panel-2);
+  }
+  .artifact td{padding:11px 16px;border-bottom:1px solid var(--line);color:var(--ink-2);vertical-align:top;}
+  .artifact tr:last-child td{border-bottom:0;}
+  .artifact td.field{color:var(--ink-3);}
+  .artifact .val{color:var(--ink);}
+  .pill{padding:2px 8px;border-radius:20px;font-size:11px;display:inline-block;}
+  .pill.high{background:rgba(255,107,107,0.12);color:#ff8d8d;border:1px solid rgba(255,107,107,0.3);}
+  .pill.conf{background:var(--accent-soft);color:var(--accent-2);border:1px solid rgba(59,107,255,0.3);}
+  .artifact-foot{padding:13px 16px;border-top:1px solid var(--line);font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+
+  /* ---------- CTA ---------- */
+  .cta{position:relative;overflow:hidden;text-align:center;}
+  .cta-grid-bg{
+    position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:48px 48px;opacity:0.3;
+    mask-image:radial-gradient(80% 120% at 50% 0%,#000,transparent 70%);
+    -webkit-mask-image:radial-gradient(80% 120% at 50% 0%,#000,transparent 70%);
+  }
+  .cta-inner{position:relative;max-width:60ch;margin:0 auto;}
+  .cta h2{font-size:clamp(2rem,4.6vw,3.2rem);letter-spacing:-0.035em;}
+  .cta p{margin-top:18px;color:var(--ink-2);font-size:1.08rem;}
+  .cta .hero-cta{justify-content:center;margin-top:32px;}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--bg-2);padding:54px 0 40px;}
+  .foot-top{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;}
+  .foot-links{display:flex;gap:30px;flex-wrap:wrap;}
+  .foot-links a{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:0.06em;color:var(--ink-2);}
+  .foot-links a:hover{color:var(--ink);}
+  .foot-bottom{
+    margin-top:38px;padding-top:24px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-3);letter-spacing:0.04em;
+  }
+  .foot-bottom .tagline{color:var(--ink-2);}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr;gap:40px;padding:64px 0 56px;}
+    .metrics-grid{grid-template-columns:repeat(3,1fr);}
+    .metric:nth-child(3){border-right:0;}
+    .metric:nth-child(n+4){border-top:1px solid var(--line);}
+    .modules{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .step{border-right:0;border-bottom:1px solid var(--line);}
+    .step:last-child{border-bottom:0;}
+    .step .arrow{display:none;}
+    .trans-grid{grid-template-columns:1fr;gap:36px;}
+    .viz-foot{grid-template-columns:repeat(3,1fr);}
+  }
+  @media (max-width:680px){
+    .nav-links{display:none;}
+    .nav-cta .btn:not(.menu-toggle){display:none;}
+    .menu-toggle{display:block;}
+    .metrics-grid{grid-template-columns:repeat(2,1fr);}
+    .metric{border-right:1px solid var(--line);}
+    .metric:nth-child(2n){border-right:0;}
+    .metric:nth-child(n+3){border-top:1px solid var(--line);}
+    section{padding:60px 0;}
+    .foot-top{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="PreCog by 00bit, home">
+      <span class="mark" aria-hidden="true">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="6" stroke="#3b6bff" stroke-width="1.2"/>
+          <circle cx="7" cy="7" r="2" fill="#3b6bff"/>
+        </svg>
+      </span>
+      <span>PreCog<br><small>by 00bit</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#modules">Modules</a>
+      <a href="#how">How it works</a>
+      <a href="#transparency">Transparency</a>
+      <a href="mailto:reply@00bit.io">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn" href="/access">Request access
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 6.5h8M6.5 3l3.5 3.5L6.5 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" id="menuBtn">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M2 5h14M2 9h14M2 13h14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#modules">Modules</a>
+    <a href="#how">How it works</a>
+    <a href="#transparency">Transparency</a>
+    <a href="mailto:reply@00bit.io">Contact</a>
+    <a class="btn" href="/access">Request access</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="reveal">
+        <span class="eyebrow">AI-native blockchain intelligence</span>
+        <h1 style="margin-top:22px;">Blockchain intelligence you can&nbsp;defend.</h1>
+        <p class="lede">PreCog is an AI-native blockchain analytics platform — scoring wallets, naming laundering patterns, and surfacing the evidence before the headline writes itself.</p>
+        <div class="hero-cta">
+          <a class="btn" href="/access">Request access
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 6.5h8M6.5 3l3.5 3.5L6.5 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost" href="#how">See how it works</a>
+        </div>
+        <div class="hero-trust">
+          <span><i class="dot" aria-hidden="true"></i> Fully auditable evidence</span>
+          <span>6 chains supported</span>
+          <span>No black boxes</span>
+        </div>
+      </div>
+
+      <!-- Hero viz: clean node/flow graph -->
+      <div class="viz-card reveal" aria-label="Sample exposure graph showing a scored wallet traced to a sanctioned source">
+        <div class="viz-head">
+          <span>ATLAS · exposure_graph</span>
+          <span class="lights" aria-hidden="true"><i></i><i></i><i style="background:#3b6bff;"></i></span>
+        </div>
+        <div class="viz-body">
+          <svg class="viz-svg" viewBox="0 0 460 250" role="img" aria-hidden="true">
+            <defs>
+              <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#3b6bff" stop-opacity="0.7"/>
+                <stop offset="1" stop-color="#3b6bff" stop-opacity="0.1"/>
+              </linearGradient>
+            </defs>
+            <!-- edges -->
+            <g stroke="#3b6bff" stroke-width="1.2" fill="none" opacity="0.55">
+              <path class="flow" d="M70 130 C150 90, 200 95, 250 120"/>
+              <path class="flow" d="M70 130 C140 170, 200 165, 250 120"/>
+              <path class="flow" d="M250 120 C310 95, 350 100, 395 78"/>
+              <path class="flow" d="M250 120 C320 150, 350 165, 395 185"/>
+              <path d="M70 130 C120 60, 60 60, 40 70" opacity="0.35"/>
+            </g>
+            <!-- nodes -->
+            <g>
+              <circle class="node-pulse" cx="250" cy="120" r="13" fill="url(#gl)" stroke="#6f93ff" stroke-width="1.3"/>
+              <circle cx="70" cy="130" r="9" fill="#121826" stroke="#6f93ff" stroke-width="1.2"/>
+              <circle cx="40" cy="70" r="6" fill="#121826" stroke="#283248" stroke-width="1.1"/>
+              <circle cx="395" cy="78" r="8" fill="#121826" stroke="#283248" stroke-width="1.1"/>
+              <circle class="node-pulse" cx="395" cy="185" r="10" fill="rgba(255,107,107,0.18)" stroke="#ff6b6b" stroke-width="1.3"/>
+            </g>
+            <!-- labels -->
+            <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#6f7c92">
+              <text x="250" y="150">subject 0x9f…a1</text>
+              <text x="20" y="160">deposit</text>
+              <text x="350" y="64">peel</text>
+              <text x="350" y="208" fill="#ff8d8d">OFAC SDN</text>
+            </g>
+          </svg>
+        </div>
+        <div class="viz-foot">
+          <div><div class="k">Risk score</div><div class="v" style="color:#ff8d8d;">86</div></div>
+          <div><div class="k">Hops to bad</div><div class="v">3</div></div>
+          <div><div class="k">Confidence</div><div class="v">0.91</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== METRICS ===== -->
+  <section class="metrics" style="padding:0;" aria-label="Platform metrics">
+    <div class="wrap" style="padding:0;">
+      <div class="metrics-grid">
+        <div class="metric"><div class="v"><b>14M</b>+</div><div class="k">Transactions scored</div></div>
+        <div class="metric"><div class="v">6</div><div class="k">Chains supported</div></div>
+        <div class="metric"><div class="v">&lt;3<small style="font-size:0.6em;">s</small></div><div class="k">Median score time</div></div>
+        <div class="metric"><div class="v">Multi</div><div class="k">Multi-chain</div></div>
+        <div class="metric"><div class="v">N-hop</div><div class="k">Lineage depth</div></div>
+        <div class="metric"><div class="v">100%</div><div class="k">Auditable</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MODULES ===== -->
+  <section id="modules">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">The platform</span>
+        <h2>Three modules. One defensible score.</h2>
+        <p>Each module produces named, evidence-backed signals — never an opaque verdict. They compose into a single weighted risk score with full reasoning attached.</p>
+      </div>
+
+      <div class="modules">
+        <!-- ATLAS -->
+        <article class="module reveal">
+          <span class="tag">ATLAS</span>
+          <h3>Atlas</h3>
+          <div class="role">Exposure mapping</div>
+          <p class="desc">Maps where the money has been.</p>
+          <div class="module-viz" aria-hidden="true">
+            <svg viewBox="0 0 200 90" role="img">
+              <g stroke="#283248" stroke-width="1" fill="none">
+                <line x1="100" y1="45" x2="40" y2="20"/>
+                <line x1="100" y1="45" x2="36" y2="62"/>
+                <line x1="100" y1="45" x2="160" y2="24"/>
+                <line x1="100" y1="45" x2="165" y2="66"/>
+                <line x1="160" y1="24" x2="185" y2="14"/>
+              </g>
+              <circle cx="100" cy="45" r="8" fill="rgba(59,107,255,0.2)" stroke="#3b6bff" stroke-width="1.3"/>
+              <circle cx="40" cy="20" r="4.5" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <circle cx="36" cy="62" r="4" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <circle cx="160" cy="24" r="5" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <circle cx="165" cy="66" r="4" fill="rgba(255,107,107,0.25)" stroke="#ff6b6b" stroke-width="1.1"/>
+              <circle cx="185" cy="14" r="3" fill="#0f1521" stroke="#283248" stroke-width="1"/>
+            </svg>
+          </div>
+          <p class="detail">Multi-chain graph scoring by distance, volume, and source confidence — weighting exposure that actually matters.</p>
+        </article>
+
+        <!-- TANGO -->
+        <article class="module reveal">
+          <span class="tag">TANGO</span>
+          <h3>Tango</h3>
+          <div class="role">Pattern detection</div>
+          <p class="desc">Reads the rhythm of the chain.</p>
+          <div class="module-viz" aria-hidden="true">
+            <svg viewBox="0 0 200 90" role="img">
+              <polyline points="6,60 26,58 46,40 66,46 86,22 106,30 126,12 146,42 166,30 194,18"
+                fill="none" stroke="#3b6bff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+              <polyline points="6,60 26,58 46,40 66,46 86,22 106,30 126,12 146,42 166,30 194,18 194,84 6,84"
+                fill="url(#gl)" stroke="none" opacity="0.25"/>
+              <defs><linearGradient id="gl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b6bff" stop-opacity="0.4"/><stop offset="1" stop-color="#3b6bff" stop-opacity="0"/></linearGradient></defs>
+              <circle cx="126" cy="12" r="3.5" fill="#ffb454"/>
+              <circle cx="86" cy="22" r="3" fill="#6f93ff"/>
+            </svg>
+          </div>
+          <p class="detail">Real-time fan-out, peel-chain, dormancy, and timing anomalies — each surfaced as a discrete, scored signal.</p>
+        </article>
+
+        <!-- PEDIGRID -->
+        <article class="module reveal">
+          <span class="tag">PEDIGRID</span>
+          <h3>Pedigrid</h3>
+          <div class="role">Lineage tracing</div>
+          <p class="desc">Traces the bloodline of an address.</p>
+          <div class="module-viz" aria-hidden="true">
+            <svg viewBox="0 0 200 90" role="img">
+              <g stroke="#283248" stroke-width="1" fill="none">
+                <path d="M24 45 L64 45 M64 45 L104 28 M64 45 L104 62 M104 28 L150 28 M104 62 L150 62 M150 62 L186 62"/>
+              </g>
+              <circle cx="24" cy="45" r="5.5" fill="rgba(59,107,255,0.2)" stroke="#3b6bff" stroke-width="1.2"/>
+              <circle cx="64" cy="45" r="4" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <circle cx="104" cy="28" r="4" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <circle cx="104" cy="62" r="4" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <circle cx="150" cy="28" r="3.5" fill="#0f1521" stroke="#283248" stroke-width="1"/>
+              <circle cx="150" cy="62" r="4" fill="#0f1521" stroke="#6f93ff" stroke-width="1.1"/>
+              <rect x="180" y="56" width="12" height="12" rx="2" fill="rgba(255,107,107,0.25)" stroke="#ff6b6b" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <p class="detail">N-hop lineage across known-bad wallets, weighted by distance and provenance — so proximity reads as risk, accurately.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section id="how" style="border-top:1px solid var(--line);">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Method</span>
+        <h2>Ingest. Score. Report.</h2>
+        <p>A transparent pipeline: every input is normalized, every signal is named, and every score carries its reasoning forward.</p>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <div class="num">01 — INGEST</div>
+          <h3>Index &amp; normalize</h3>
+          <p>We index and normalize activity across six chains into one consistent transaction model — so cross-chain movement is read as a single story, not six fragments.</p>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="step">
+          <div class="num">02 — SCORE</div>
+          <h3>Named signals</h3>
+          <p>Each detection — fan-out, peel-chain, sanctioned proximity — returns a sub-score, a confidence value, and the evidence that produced it.</p>
+          <svg class="arrow" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3 9h11M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="step">
+          <div class="num">03 — REPORT</div>
+          <h3>One weighted score</h3>
+          <p>Sub-scores compose into a single weighted risk score with full reasoning — an artifact you can hand to an auditor, a regulator, or a court.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TRANSPARENCY ===== -->
+  <section id="transparency" class="transparency">
+    <div class="wrap">
+      <div class="trans-grid">
+        <div class="reveal">
+          <span class="eyebrow">Transparency</span>
+          <h2 class="quote" style="margin-top:18px;">No <span>black&nbsp;boxes.</span></h2>
+          <p style="margin-top:18px;color:var(--ink-2);">Every score decomposes into the signals that produced it. You can inspect each finding, follow it to its source, and reproduce the conclusion.</p>
+          <ul class="trans-list">
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Named signals with sub-score and confidence</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Source-attributed evidence (OFAC SDN, on-chain)</li>
+            <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3 3 7-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> Full hop path retained for re-derivation</li>
+          </ul>
+        </div>
+
+        <!-- evidence artifact -->
+        <div class="artifact reveal" aria-label="Sample evidence record">
+          <div class="artifact-head">
+            <span>evidence_record.json · 0x9f…a1</span>
+            <span class="badge"><i class="dot" aria-hidden="true"></i> verified</span>
+          </div>
+          <table>
+            <thead>
+              <tr><th scope="col">Field</th><th scope="col">Value</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="field">signal</td><td class="val">sanctioned_proximity</td></tr>
+              <tr><td class="field">score</td><td><span class="pill high">86 / 100</span></td></tr>
+              <tr><td class="field">confidence</td><td><span class="pill conf">0.91</span></td></tr>
+              <tr><td class="field">hops</td><td class="val">3</td></tr>
+              <tr><td class="field">flagged_address</td><td class="val">0x4c2b…e7f9</td></tr>
+              <tr><td class="field">chain</td><td class="val">ethereum</td></tr>
+              <tr><td class="field">source</td><td class="val">OFAC SDN</td></tr>
+            </tbody>
+          </table>
+          <div class="artifact-foot">
+            <span>scored 2026-06-16 · 1.84s</span>
+            <span>reproducible · v3.2</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta">
+    <div class="cta-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="cta-inner reveal">
+        <span class="eyebrow" style="justify-content:center;">Get started</span>
+        <h2 style="margin-top:18px;">See it before it happens.</h2>
+        <p>Request access to PreCog and put defensible, auditable intelligence behind every wallet decision your team makes.</p>
+        <div class="hero-cta">
+          <a class="btn" href="/access">Request access
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true"><path d="M2 6.5h8M6.5 3l3.5 3.5L6.5 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn ghost" href="mailto:reply@00bit.io">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <a class="brand" href="#top" aria-label="PreCog by 00bit, home">
+        <span class="mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <circle cx="7" cy="7" r="6" stroke="#3b6bff" stroke-width="1.2"/>
+            <circle cx="7" cy="7" r="2" fill="#3b6bff"/>
+          </svg>
+        </span>
+        <span>PreCog<br><small>by 00bit</small></span>
+      </a>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#modules">Modules</a>
+        <a href="#how">How it works</a>
+        <a href="#transparency">Transparency</a>
+        <a href="/access">Request access</a>
+        <a href="mailto:reply@00bit.io">Contact</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>00bit · © 2026</span>
+      <span class="tagline">Operated quietly. Audited openly.</span>
+      <span>reply@00bit.io</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Mobile menu
+  (function(){
+    var btn = document.getElementById('menuBtn');
+    var menu = document.getElementById('mobileMenu');
+    if(btn && menu){
+      btn.addEventListener('click', function(){
+        var open = menu.style.display === 'block';
+        menu.style.display = open ? 'none' : 'block';
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+      menu.querySelectorAll('a').forEach(function(a){
+        a.addEventListener('click', function(){
+          menu.style.display = 'none';
+          btn.setAttribute('aria-expanded','false');
+        });
+      });
+    }
+  })();
+
+  // Scroll reveal (respects reduced motion)
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var els = document.querySelectorAll('.reveal');
+    if(reduce || !('IntersectionObserver' in window)){
+      els.forEach(function(e){ e.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function(e){ io.observe(e); });
+  })();
+</script>
+</body>
+</html>

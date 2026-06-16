@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PreCog by 00bit — Blockchain intelligence you can defend</title>
+<meta name="description" content="PreCog is an AI-native blockchain analytics platform — scoring wallets, naming laundering patterns, and surfacing auditable evidence. No black boxes." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#f4f1ea;
+    --paper-2:#efebe2;
+    --ink:#1a1814;
+    --ink-soft:#54504a;
+    --ink-faint:#8b867d;
+    --hair:#d7d1c5;
+    --hair-strong:#c4bdae;
+    --accent:#9a3412;       /* restrained burnt sienna */
+    --accent-soft:#b8623e;
+    --max:1240px;
+    --serif:"Fraunces", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+
+  *{box-sizing:border-box;}
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.6;
+    letter-spacing:.005em;
+  }
+
+  ::selection{background:var(--accent);color:var(--paper);}
+
+  a{color:inherit;text-decoration:none;}
+  a:focus-visible,button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:4px;
+    border-radius:2px;
+  }
+
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 40px;}
+  @media (max-width:640px){ .wrap{padding:0 22px;} }
+
+  .kicker{
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0;
+  }
+
+  .hair{border:0;border-top:1px solid var(--hair);margin:0;}
+
+  /* fade-in */
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1;transform:none;} }
+
+  /* ---------- NAV ---------- */
+  nav.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,241,234,.82);
+    backdrop-filter:saturate(120%) blur(8px);
+    border-bottom:1px solid var(--hair);
+  }
+  nav.site .wrap{
+    display:flex;align-items:center;justify-content:space-between;
+    height:78px;
+  }
+  .brand{display:flex;align-items:baseline;gap:10px;}
+  .brand .mark{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:23px;
+    letter-spacing:-.01em;
+  }
+  .brand .by{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);
+  }
+  .nav-links{display:flex;align-items:center;gap:38px;}
+  .nav-links a{
+    font-size:14px;color:var(--ink-soft);transition:color .25s ease;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{
+    font-size:13.5px;font-weight:500;color:var(--ink);
+    border:1px solid var(--ink);
+    padding:9px 18px;border-radius:100px;
+    transition:background .25s ease,color .25s ease;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--paper);}
+  @media (max-width:860px){
+    .nav-links a:not(.nav-cta){display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  header.hero{padding:120px 0 96px;}
+  @media (max-width:640px){ header.hero{padding:72px 0 60px;} }
+  .hero-grid{
+    display:grid;grid-template-columns:1fr;gap:0;
+  }
+  .hero .kicker{margin-bottom:34px;}
+  h1.display{
+    font-family:var(--serif);
+    font-weight:340;
+    font-size:clamp(40px,7vw,92px);
+    line-height:1.02;
+    letter-spacing:-.022em;
+    margin:0;
+    max-width:15ch;
+  }
+  h1.display em{
+    font-style:italic;
+    font-weight:340;
+    color:var(--accent);
+  }
+  .hero-lower{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:64px;
+    margin-top:56px;align-items:end;
+  }
+  @media (max-width:860px){
+    .hero-lower{grid-template-columns:1fr;gap:36px;}
+  }
+  .hero-sub{
+    font-size:19px;line-height:1.62;color:var(--ink-soft);
+    max-width:46ch;margin:0;
+  }
+  .hero-actions{display:flex;flex-direction:column;align-items:flex-start;gap:18px;}
+  .btn-primary{
+    display:inline-flex;align-items:center;gap:12px;
+    background:var(--ink);color:var(--paper);
+    font-size:15px;font-weight:500;
+    padding:16px 30px;border-radius:100px;
+    transition:transform .25s ease,background .25s ease;
+  }
+  .btn-primary .arrow{transition:transform .3s ease;}
+  .btn-primary:hover{background:var(--accent);}
+  .btn-primary:hover .arrow{transform:translateX(5px);}
+  .btn-note{font-size:13px;color:var(--ink-faint);}
+
+  /* ---------- METRICS ---------- */
+  section.metrics{padding:0 0 8px;}
+  .metrics-line{
+    display:grid;grid-template-columns:repeat(3,1fr);
+    border-top:1px solid var(--hair-strong);
+    border-bottom:1px solid var(--hair-strong);
+  }
+  @media (max-width:640px){ .metrics-line{grid-template-columns:1fr;} }
+  .metric{
+    padding:40px 8px 38px;
+    text-align:left;
+  }
+  .metric + .metric{border-left:1px solid var(--hair);}
+  @media (max-width:640px){
+    .metric + .metric{border-left:0;border-top:1px solid var(--hair);}
+    .metric{padding:30px 4px;}
+  }
+  .metric .num{
+    font-family:var(--serif);font-weight:360;
+    font-size:clamp(34px,4.6vw,52px);line-height:1;letter-spacing:-.02em;
+  }
+  .metric .lbl{
+    margin-top:14px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint);
+  }
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec{padding:118px 0;}
+  @media (max-width:640px){ .sec{padding:76px 0;} }
+  .sec-head{
+    display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:baseline;
+    margin-bottom:64px;
+  }
+  @media (max-width:860px){ .sec-head{grid-template-columns:1fr;gap:18px;margin-bottom:44px;} }
+  .sec-head h2{
+    font-family:var(--serif);font-weight:340;
+    font-size:clamp(30px,4.4vw,50px);line-height:1.06;letter-spacing:-.02em;
+    margin:14px 0 0;max-width:14ch;
+  }
+  .sec-head .lede{
+    font-size:18px;color:var(--ink-soft);max-width:42ch;margin:0;align-self:end;
+  }
+
+  /* ---------- MODULES ---------- */
+  .modules{border-top:1px solid var(--hair-strong);}
+  .module{
+    display:grid;
+    grid-template-columns:0.7fr 1.5fr 1.5fr;
+    gap:48px;align-items:start;
+    padding:48px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  @media (max-width:860px){
+    .module{grid-template-columns:1fr;gap:14px;padding:38px 0;}
+  }
+  .module .m-name{
+    font-family:var(--serif);font-weight:380;
+    font-size:30px;letter-spacing:.01em;line-height:1;
+  }
+  .module .m-tag{
+    margin-top:12px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+  }
+  .module .m-line{
+    font-family:var(--serif);font-style:italic;font-weight:340;
+    font-size:23px;line-height:1.3;color:var(--ink);margin:0;
+  }
+  .module .m-desc{
+    font-size:15.5px;line-height:1.62;color:var(--ink-soft);margin:0;
+  }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--hair-strong);}
+  @media (max-width:860px){ .steps{grid-template-columns:1fr;} }
+  .step{
+    padding:48px 44px 56px 0;
+    border-bottom:1px solid var(--hair);
+  }
+  .step + .step{border-left:1px solid var(--hair);padding-left:44px;}
+  @media (max-width:860px){
+    .step + .step{border-left:0;padding-left:0;}
+    .step{padding:40px 0;}
+  }
+  .step .idx{
+    font-family:var(--serif);font-weight:340;font-size:18px;color:var(--accent);
+    display:block;margin-bottom:24px;
+    border-top:1px solid var(--accent);padding-top:14px;width:38px;
+  }
+  .step h3{
+    font-family:var(--serif);font-weight:360;font-size:28px;letter-spacing:-.01em;margin:0 0 14px;
+  }
+  .step p{font-size:15.5px;line-height:1.62;color:var(--ink-soft);margin:0;}
+
+  /* ---------- TRANSPARENCY ---------- */
+  section.principles{
+    background:var(--ink);color:var(--paper);
+  }
+  section.principles .kicker{color:var(--accent-soft);}
+  section.principles .inner{padding:118px 0;}
+  @media (max-width:640px){ section.principles .inner{padding:78px 0;} }
+  .principles h2{
+    font-family:var(--serif);font-weight:320;
+    font-size:clamp(32px,5.2vw,64px);line-height:1.05;letter-spacing:-.025em;
+    margin:26px 0 0;max-width:18ch;
+  }
+  .principles h2 em{font-style:italic;color:var(--accent-soft);}
+  .principles-body{
+    display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:64px;
+  }
+  @media (max-width:860px){ .principles-body{grid-template-columns:1fr;gap:40px;} }
+  .principles-body p{font-size:18px;line-height:1.66;color:#cdc7bb;margin:0 0 22px;max-width:48ch;}
+  .principles-body p strong{color:var(--paper);font-weight:500;}
+  .signal-list{list-style:none;margin:0;padding:0;}
+  .signal-list li{
+    display:flex;justify-content:space-between;gap:20px;align-items:baseline;
+    padding:18px 0;border-top:1px solid rgba(244,241,234,.16);
+    font-size:15.5px;
+  }
+  .signal-list li:last-child{border-bottom:1px solid rgba(244,241,234,.16);}
+  .signal-list .s-name{color:var(--paper);}
+  .signal-list .s-src{color:var(--ink-faint);font-size:13px;letter-spacing:.04em;}
+
+  /* ---------- CLOSING CTA ---------- */
+  section.closing{padding:140px 0;text-align:center;}
+  @media (max-width:640px){ section.closing{padding:88px 0;} }
+  .closing h2{
+    font-family:var(--serif);font-weight:330;
+    font-size:clamp(36px,6.4vw,80px);line-height:1.04;letter-spacing:-.025em;
+    margin:24px auto 40px;max-width:16ch;
+  }
+  .closing h2 em{font-style:italic;color:var(--accent);}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{border-top:1px solid var(--hair-strong);padding:64px 0 56px;}
+  .foot-top{
+    display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:start;
+  }
+  @media (max-width:860px){ .foot-top{grid-template-columns:1fr;gap:36px;} }
+  .foot-brand .mark{font-family:var(--serif);font-size:24px;font-weight:500;}
+  .foot-brand .tag{
+    font-family:var(--serif);font-style:italic;font-size:18px;color:var(--ink-soft);margin-top:14px;max-width:30ch;
+  }
+  .foot-nav{display:flex;flex-wrap:wrap;gap:14px 40px;}
+  .foot-nav a{font-size:14.5px;color:var(--ink-soft);transition:color .2s ease;}
+  .foot-nav a:hover{color:var(--accent);}
+  .foot-bottom{
+    display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    margin-top:56px;padding-top:26px;border-top:1px solid var(--hair);
+    font-size:13px;color:var(--ink-faint);letter-spacing:.02em;
+  }
+</style>
+</head>
+<body>
+
+  <nav class="site" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="PreCog by 00bit, home">
+        <span class="mark">PreCog</span>
+        <span class="by">by 00bit</span>
+      </a>
+      <div class="nav-links">
+        <a href="#modules">Modules</a>
+        <a href="#how">How it works</a>
+        <a href="#transparency">Transparency</a>
+        <a class="nav-cta" href="/access">Request access</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <header class="hero">
+      <div class="wrap hero-grid">
+        <p class="kicker reveal">AI-native blockchain intelligence</p>
+        <h1 class="display reveal">Blockchain intelligence <em>you can defend.</em></h1>
+        <div class="hero-lower">
+          <p class="hero-sub reveal">PreCog is an AI-native blockchain analytics platform — scoring wallets, naming laundering patterns, and surfacing the evidence before the headline writes itself.</p>
+          <div class="hero-actions reveal">
+            <a class="btn-primary" href="/access">Request access <span class="arrow" aria-hidden="true">→</span></a>
+            <span class="btn-note">By invitation. Operated quietly, audited openly.</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- METRICS -->
+    <section class="metrics" aria-label="By the numbers">
+      <div class="wrap">
+        <div class="metrics-line reveal">
+          <div class="metric">
+            <div class="num">14,000,000+</div>
+            <div class="lbl">Transactions scored</div>
+          </div>
+          <div class="metric">
+            <div class="num">6</div>
+            <div class="lbl">Chains indexed</div>
+          </div>
+          <div class="metric">
+            <div class="num">&lt;3s</div>
+            <div class="lbl">Median score time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULES -->
+    <section class="sec" id="modules">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="kicker">The platform</p>
+            <h2>Three instruments, one verdict.</h2>
+          </div>
+          <p class="lede">Each module reads the chain differently. Together they resolve a wallet from a number into a story you can put your name on.</p>
+        </div>
+
+        <div class="modules">
+          <article class="module reveal">
+            <div>
+              <div class="m-name">ATLAS</div>
+              <div class="m-tag">Exposure mapping</div>
+            </div>
+            <p class="m-line">Maps where the money has been.</p>
+            <p class="m-desc">Multi-chain graph scoring that weighs every counterparty by distance, volume, and source confidence — drawing the full perimeter of a wallet's exposure.</p>
+          </article>
+
+          <article class="module reveal">
+            <div>
+              <div class="m-name">TANGO</div>
+              <div class="m-tag">Pattern detection</div>
+            </div>
+            <p class="m-line">Reads the rhythm of the chain.</p>
+            <p class="m-desc">Real-time detection of fan-out, peel chains, dormancy, and timing anomalies — naming the choreography of laundering as it unfolds, not after the fact.</p>
+          </article>
+
+          <article class="module reveal">
+            <div>
+              <div class="m-name">PEDIGRID</div>
+              <div class="m-tag">Lineage tracing</div>
+            </div>
+            <p class="m-line">Traces the bloodline of an address.</p>
+            <p class="m-desc">N-hop lineage across known-bad wallets, weighted by distance and provenance — establishing exactly how close an address sits to funds already proven illicit.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="sec" id="how" style="padding-top:0;">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <p class="kicker">How it works</p>
+            <h2>From raw chain to a defensible score.</h2>
+          </div>
+          <p class="lede">A deliberate sequence. Nothing about the result is hidden, inferred, or unaccounted for.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step reveal">
+            <span class="idx">01</span>
+            <h3>Ingest</h3>
+            <p>We index and normalize activity across six chains into a single, query-ready ledger — so a wallet is read the same way no matter where it moves.</p>
+          </div>
+          <div class="step reveal">
+            <span class="idx">02</span>
+            <h3>Score</h3>
+            <p>Named signals each return a sub-score, a confidence level, and the evidence behind them. Nothing is asserted without a reason attached.</p>
+          </div>
+          <div class="step reveal">
+            <span class="idx">03</span>
+            <h3>Report</h3>
+            <p>Signals resolve into one weighted risk score, delivered with the full reasoning intact — ready to be reviewed, challenged, and defended.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TRANSPARENCY / PRINCIPLES -->
+  <section class="principles" id="transparency">
+    <div class="wrap inner reveal">
+      <p class="kicker">Our principles</p>
+      <h2>No black boxes. <em>Every score is an argument</em> you can audit.</h2>
+      <div class="principles-body">
+        <div>
+          <p>A risk score is only as useful as the case it makes. PreCog never returns a verdict you cannot interrogate.</p>
+          <p>Every score is the <strong>weighted sum of named signals</strong> — and each signal carries its own evidence and its own source. Disagree with the verdict, and you can follow it back, line by line, to the transaction that produced it.</p>
+          <p>That is the whole discipline: intelligence that holds up in a report, in a review, and under scrutiny.</p>
+        </div>
+        <ul class="signal-list">
+          <li><span class="s-name">Sanctioned counterparty</span><span class="s-src">OFAC SDN</span></li>
+          <li><span class="s-name">Peel-chain structuring</span><span class="s-src">TANGO · on-chain</span></li>
+          <li><span class="s-name">Known-bad lineage, 2 hops</span><span class="s-src">PEDIGRID</span></li>
+          <li><span class="s-name">High-exposure mixer flow</span><span class="s-src">ATLAS</span></li>
+          <li><span class="s-name">Dormancy &amp; timing anomaly</span><span class="s-src">TANGO · behavioral</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CTA -->
+  <section class="closing">
+    <div class="wrap reveal">
+      <p class="kicker">Request access</p>
+      <h2>See a wallet <em>the way it really reads.</em></h2>
+      <a class="btn-primary" href="/access">Request access <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site">
+    <div class="wrap">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <div class="mark">PreCog <span style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint);">by 00bit</span></div>
+          <div class="tag">Operated quietly. Audited openly.</div>
+        </div>
+        <nav class="foot-nav" aria-label="Footer">
+          <a href="#modules">Modules</a>
+          <a href="#how">How it works</a>
+          <a href="#transparency">Transparency</a>
+          <a href="/access">Request access</a>
+          <a href="mailto:reply@00bit.io">Contact</a>
+        </nav>
+      </div>
+      <div class="foot-bottom">
+        <span>00bit</span>
+        <span>&copy; <span id="yr">2026</span> 00bit. All rights reserved.</span>
+        <span>reply@00bit.io</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('yr').textContent = new Date().getFullYear();
+
+    (function(){
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.reveal');
+      if(reduce || !('IntersectionObserver' in window)){
+        els.forEach(function(e){ e.classList.add('in'); });
+        return;
+      }
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+      els.forEach(function(e){ io.observe(e); });
+    })();
+  </script>
+
+</body>
+</html>
