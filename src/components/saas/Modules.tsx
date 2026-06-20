@@ -16,7 +16,6 @@ const MODULES: {
   icon: ReactNode;
   name: string;
   title: string;
-  tagline: string;
   desc: string;
   bullets: string[];
 }[] = [
@@ -31,7 +30,6 @@ const MODULES: {
     ),
     name: "ATLAS",
     title: "Exposure mapping",
-    tagline: '"Maps where the money has been."',
     desc: "Walks the multi-chain transaction graph outward from a single address, scoring each connection by distance, volume, and source confidence.",
     bullets: ["Distance-weighted graph traversal", "Cross-chain counterparty resolution"],
   },
@@ -43,7 +41,6 @@ const MODULES: {
     ),
     name: "TANGO",
     title: "Pattern detection",
-    tagline: '"Reads the rhythm of the chain."',
     desc: "Real-time detection of the behaviors laundering leaves behind — fan-out, peel chains, dormancy, and timing anomalies as they unfold.",
     bullets: ["Fan-out & peel-chain signatures", "Dormancy & timing-anomaly scoring"],
   },
@@ -58,7 +55,6 @@ const MODULES: {
     ),
     name: "PEDIGRID",
     title: "Lineage tracing",
-    tagline: '"Traces the bloodline of an address."',
     desc: "Resolves N-hop lineage across known-bad wallets, weighting each path by distance and provenance to expose inherited risk.",
     bullets: ["N-hop lineage to known-bad sets", "Provenance-weighted scoring"],
   },
@@ -114,8 +110,7 @@ export function Modules() {
             <h3 className="mt-1" style={{ fontSize: "1.3rem" }}>
               {m.title}
             </h3>
-            <div className="text-ink-mute mt-1.5 text-[14px] italic">{m.tagline}</div>
-            <p className="text-ink-soft mt-3.5 text-[14.5px]">{m.desc}</p>
+            <p className="text-ink-soft mt-3 text-[14.5px]">{m.desc}</p>
             <ul className="mt-4 flex flex-col gap-2">
               {m.bullets.map((b) => (
                 <li key={b} className="text-ink-soft flex items-start gap-2.5 text-[13.5px]">
